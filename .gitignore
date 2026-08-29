@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
+
+# Video files
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# AI model files
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# Logs
+logs/
+*.log

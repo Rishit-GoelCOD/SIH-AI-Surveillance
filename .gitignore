@@ -30,3 +30,14 @@ env/
 # Logs
 logs/
 *.logoutput/
+
+# Detection/tracking generated outputs
+output/
+events.jsonl
+test_events.jsonl
+first_frame.jpg
+middle_frame.jpg
+
+# Temporary detection/tracking tests
+modules/detection_tracking/test_*.py
+modules/detection_tracking/visualize.py

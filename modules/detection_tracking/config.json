@@ -1,7 +1,7 @@
 {
-    "model": "yolov8n.pt",
+    "model": "yolov8s.pt",
     "device": "mps",
-    "confidence": 0.35,
+    "confidence": 0.20,
     "classes": [0, 2, 3, 5, 7],
     "camera_id": "cam_01",
     "fence": {

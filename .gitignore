@@ -1,43 +1,43 @@
 # Python
+venv/
 __pycache__/
 *.pyc
 *.pyo
-
-# Virtual environments
-.venv/
-venv/
-env/
-
-# IDE
-.vscode/
-.idea/
+*.pyd
 
 # macOS
 .DS_Store
 
-# Video files
-*.mp4
-*.avi
-*.mov
-*.mkv
-
-# AI model files
-*.pt
-*.pth
-*.onnx
-*.engine
-
-# Logs
-logs/
-*.logoutput/
-
-# Detection/tracking generated outputs
+# Generated YOLO outputs
+runs/
 output/
+
+# Large/raw datasets
+data/dataset/
+data/raw_footage/
+
+# Temporary extracted frames
+frame_*.jpg
+frame_*.jpeg
+frame_*.png
+
+# Backup files
+*_backup.py
+
+# IDE/editor files
+.vscode/
+.idea/
+
+# Test/generated files
 events.jsonl
 test_events.jsonl
+tracking_fence_test.mp4
 first_frame.jpg
 middle_frame.jpg
 
-# Temporary detection/tracking tests
-modules/detection_tracking/test_*.py
-modules/detection_tracking/visualize.py
+# Local model weights
+*.pt
+
+# Nested accidental project copy
+SIH-AI-Surveillance/
+!models/yolov8s_person_v2.pt

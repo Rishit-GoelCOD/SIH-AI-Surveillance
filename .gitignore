@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.venv/
+venv/
+env/
+
+# Ultralytics / YOLO
+runs/
+*.pt
+*.onnx
+!modules/pose_suspicious/weapon_detector.onnx
+
+# InsightFace model cache
+.insightface/
+modules/face_recognition/outputs/watchlist_embeddings.npz
+
+# Output & evidence
+output/
+!output/.gitkeep
+backups/
+
+# Video test files (large binaries)
+*.mp4
+*.avi
+*.mkv
+*.mov
+
+# ANPR training artefacts
+anpr_training/
+modules/anpr/mm/
+
+# Datasets
+datasets/
+data/
+
+# Streamlit cache
+.streamlit/
+
+# Env files
+.env
+*.env.local
+modules/face_recognition/env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

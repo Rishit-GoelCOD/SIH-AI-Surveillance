@@ -1,0 +1,33 @@
+# ─────────────────────────────────────────────────────────────
+# Consolidated requirements for the full SIH surveillance stack
+# ─────────────────────────────────────────────────────────────
+
+# Object detection & tracking
+ultralytics>=8.0.0
+lap>=0.5.12          # ByteTrack dependency (auto-installed by ultralytics on first run)
+
+# Face recognition
+insightface>=0.7.3
+onnxruntime>=1.16.0          # CPU inference; swap for onnxruntime-gpu on CUDA hosts
+
+# Pose estimation (integration layer uses YOLOv8n-pose — no protobuf conflict)
+# yolov8n-pose.pt is auto-downloaded by ultralytics on first run
+# mediapipe is NOT required by the orchestrator (only by pose_suspicious standalone)
+# mediapipe>=0.10.0   # uncomment ONLY if running modules/pose_suspicious/main.py directly
+
+# License-plate OCR
+pytesseract>=0.3.10
+# ↑ also requires Tesseract binary:
+#   Ubuntu/Debian: sudo apt-get install tesseract-ocr
+#   macOS:        brew install tesseract
+#   Windows:      https://github.com/UB-Mannheim/tesseract/wiki
+
+# Computer vision
+opencv-python-headless>=4.8.0   # headless build (no GUI deps) — fine for Docker
+numpy>=1.24.0
+
+# Dashboard
+streamlit>=1.28.0
+
+# Config
+pyyaml>=6.0

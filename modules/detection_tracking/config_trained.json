@@ -1,0 +1,15 @@
+{
+  "model": "models/yolov8s_person_v2.pt",
+  "device": "mps",
+  "confidence": 0.15,
+  "classes": [0],
+  "camera_id": "cam_01",
+  "fence": {
+    "point1": [200, 570],
+    "point2": [1800, 570]
+  },
+  "output": {
+    "events": "events.jsonl",
+    "video": "annotated.mp4"
+  }
+}

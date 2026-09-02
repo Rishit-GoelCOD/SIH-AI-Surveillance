@@ -1,0 +1,66 @@
+# ============================================================
+# SIH AI Surveillance — Unified Orchestrator Config
+# ============================================================
+# Override any value via CLI: python main.py --source 0
+# Override camera_id:         python main.py --camera-id cam_01
+
+# --- Video / camera source ---
+# Integer  → webcam index (0 = first webcam)
+# String   → file path or rtsp:// / http:// URL
+source: 0
+camera_id: cam_01   # Must be one of: cam_01 … cam_06
+
+# --- Inference device ---
+# "cpu"  → works everywhere
+# "cuda" → NVIDIA GPU (faster)
+# "mps"  → Apple Silicon (DO NOT use on Linux/Windows)
+device: cpu
+
+# --- Frame intervals (run module every N frames) ---
+# Lower = more frequent = more CPU. Tune to your hardware.
+intervals:
+  detection: 1      # YOLO person/vehicle tracking  — every frame
+  face:      5      # Face recognition              — every 5th frame
+  anpr:      10     # Plate OCR (slow!)             — every 10th frame
+  pose:      3      # Pose + weapon detection       — every 3rd frame
+  # tamper & lowlight always run inline on every frame
+
+# --- Output paths ---
+output:
+  dir:           output
+  events_file:   output/events.jsonl
+  snapshot_file: output/latest_frame.jpg
+
+# --- Module-specific settings ---
+detection:
+  model:      yolov8s.pt   # auto-downloaded if missing
+  confidence: 0.20
+  classes:    [0, 2, 3, 5, 7]   # person, car, motorcycle, bus, truck
+  fence:
+    point1: [200, 570]
+    point2: [1800, 570]
+
+face:
+  # watchlist/ must contain images of people to recognise
+  # leave defaults; paths resolve relative to modules/face_recognition/
+  similarity_threshold: 0.65
+  cooldown_seconds: 3.0
+
+anpr:
+  # Copy your trained best.pt here (see modules/anpr/README.md)
+  weights: modules/anpr/weights/best.pt
+
+pose:
+  enable_weapon: true    # requires weapon_detector.onnx in pose_suspicious/
+  dwell_threshold_sec: 8
+  movement_tolerance_px: 40
+
+tamper:
+  blackout_brightness: 10
+  blackout_variance:   100
+  freeze_threshold:    1.0
+  freeze_duration:     3      # seconds of frozen feed before alert
+  recovery_frames:     10
+
+lowlight:
+  brightness_threshold: 80   # frames darker than this get enhanced

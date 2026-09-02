@@ -1,0 +1,89 @@
+version: "3.9"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# SIH AI Surveillance — docker-compose
+#
+# Services:
+#   orchestrator  — runs all CV modules on a video source (headless)
+#   dashboard     — Streamlit UI served on http://localhost:8501
+#   backup        — copies events + watchlist every 10 minutes
+#
+# Quick start:
+#   docker compose up --build
+#
+# Point at a specific video instead of webcam:
+#   VIDEO_SOURCE=path/to/video.mp4 docker compose up
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+
+  # ── Main inference pipeline ────────────────────────────────────────────────
+  orchestrator:
+    build: .
+    container_name: sih_orchestrator
+    restart: unless-stopped
+    command: >
+      python main.py
+        --headless
+        --config config.yaml
+        --source ${VIDEO_SOURCE:-0}
+        --camera-id ${CAMERA_ID:-cam_01}
+    volumes:
+      # Shared output directory (events.jsonl + snapshot)
+      - ./output:/app/output
+      # Persist face watchlist between container restarts
+      - ./modules/face_recognition/watchlist:/app/modules/face_recognition/watchlist
+      - ./modules/face_recognition/outputs:/app/modules/face_recognition/outputs
+      # Persist backups
+      - ./backups:/app/backups
+      # Mount config so you can tune without rebuilding
+      - ./config.yaml:/app/config.yaml
+    environment:
+      - CAMERA_ID=${CAMERA_ID:-cam_01}
+    # GPU support — uncomment if you have nvidia-docker:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+    # # And change config.yaml device: cuda
+
+  # ── Streamlit dashboard ────────────────────────────────────────────────────
+  dashboard:
+    build: .
+    container_name: sih_dashboard
+    restart: unless-stopped
+    command: >
+      streamlit run modules/dashboard/app.py
+        --server.port=8501
+        --server.address=0.0.0.0
+        --server.headless=true
+        --browser.gatherUsageStats=false
+    ports:
+      - "8501:8501"
+    volumes:
+      # Read the same output directory the orchestrator writes to
+      - ./output:/app/output
+    depends_on:
+      - orchestrator
+
+  # ── Periodic backup ────────────────────────────────────────────────────────
+  backup:
+    build: .
+    container_name: sih_backup
+    restart: unless-stopped
+    # Run backup every 10 minutes using an infinite shell loop
+    command: >
+      sh -c "while true; do
+               python backup.py;
+               sleep 600;
+             done"
+    volumes:
+      - ./output:/app/output
+      - ./modules/face_recognition/watchlist:/app/modules/face_recognition/watchlist
+      - ./modules/face_recognition/outputs:/app/modules/face_recognition/outputs
+      - ./backups:/app/backups
+    depends_on:
+      - orchestrator
